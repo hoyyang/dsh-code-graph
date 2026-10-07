@@ -37,7 +37,7 @@ dsh plugin add @hoyyang/dsh-code-graph
 
 1. Ask your agent: "who calls this function?" — it goes through codegraph automatically (the gate guarantees it).
 2. Type `/codegraph` to list indexed projects and branch state.
-3. Index a new repo: `/codegraph <absolute-path> fast` (or moderate/full).
+3. Index a new repo: `/codegraph <absolute-path> fast` (or moderate/full). Note: fast/moderate only index a filtered file subset and may silently miss files (measured: ~1/3 of Java files on a large repo); use `full` for complete graphs.
 4. Agent-side query: `codegraph { "op": "callers", "repo_path": "<repo>", "name": "handleRequest" }`
 5. After `git checkout release/x` just keep asking — the index follows automatically.
 
@@ -57,7 +57,7 @@ dsh plugin add @hoyyang/dsh-code-graph
 | key | default | description |
 |---|---|---|
 | bin | ~/.local/bin/codebase-memory-mcp | engine binary path |
-| defaultMode | fast | default index mode (fast/moderate/full) |
+| defaultMode | fast | default index mode (fast = filtered files, may silently miss files; use mode=full for complete graphs; incremental updates on an existing full graph do not degrade it) |
 | fresh | true | freshness gate before queries |
 | freshThrottleSec | 120 | reindex debounce window (seconds) |
 | maxRows | 50 | max rows per query |

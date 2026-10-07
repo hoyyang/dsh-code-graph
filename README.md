@@ -37,7 +37,7 @@ dsh plugin add @hoyyang/dsh-code-graph
 
 1. 让 Agent 直接问："这个函数被谁调用？"——Agent 会自动走 codegraph（门禁保证触发）。
 2. 输入 `/codegraph` 查看已索引项目与分支状态。
-3. 新仓库建索引：`/codegraph <仓库绝对路径> fast`（也支持 moderate/full）。
+3. 新仓库建索引：`/codegraph <仓库绝对路径> fast`（也支持 moderate/full）。⚠️ fast/moderate 只索引 filtered files 子集，可能静默漏文件（大仓实测 fast 仅覆盖 1/3 Java 文件）；要完整图显式用 full。
 4. Agent 侧查询示例：`codegraph { "op": "callers", "repo_path": "<repo>", "name": "handleRequest" }`
 5. 切分支后不用做任何事：`git checkout release/x` 后继续提问，索引自动跟随。
 
@@ -57,7 +57,7 @@ dsh plugin add @hoyyang/dsh-code-graph
 | 键 | 默认 | 说明 |
 |---|---|---|
 | bin | ~/.local/bin/codebase-memory-mcp | 引擎二进制路径 |
-| defaultMode | fast | index 默认模式（fast/moderate/full） |
+| defaultMode | fast | index 默认模式（fast=filtered files 可能静默漏文件；完整图显式 mode=full；对已有 full 图做增量不降级） |
 | fresh | true | 查询前保鲜门控 |
 | freshThrottleSec | 120 | 重索引防抖窗口（秒） |
 | maxRows | 50 | 查询返回行数上限 |

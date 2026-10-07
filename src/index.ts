@@ -137,7 +137,7 @@ export function apply(ctx: HostCtx, config: Config): void {
       branch: { type: 'string', description: '分支（缺省=当前检出分支；显式指定仅查已建索引的分支）' },
       query: { type: 'string', description: 'query：关键词/符号名（BM25 结构加权）' },
       name: { type: 'string', description: 'callers/callees/impact/trace/snippet：函数名' },
-      mode: { type: 'string', description: 'index: fast|moderate|full；trace: calls|data_flow|cross_service' },
+      mode: { type: 'string', description: 'index: fast|moderate|full（fast/moderate=filtered files 可能静默漏文件，完整图用 full）；trace: calls|data_flow|cross_service' },
       depth: { type: 'number', description: 'impact/trace 深度（impact 默认 3，上限 8）' },
       max_rows: { type: 'number', description: '返回行数上限' },
       path: { type: 'string', description: 'architecture：目录前缀过滤' },
