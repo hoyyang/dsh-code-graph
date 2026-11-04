@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — npm 无作用域发布（2026-11-04）
+
+- npm 包名 `dsh-code-graph-plugin`（无 scope）已发布 0.2.0：`npm i dsh-code-graph-plugin` / `dsh plugin add dsh-code-graph-plugin`
+- npm 同名保护：`dsh-code-graph` 与既有包 `dsh-codegraph`（mmyddd）归一化后同名，registry 直接 403 拒绝（原文：Package name too similar to existing package dsh-codegraph），故保留 `-plugin` 后缀
+- 插件 id 同步改为 `dsh-code-graph-plugin`：package.json / src/index.ts name / cordis.patch.yml / README 中英
+
 ## 0.2.0 (2026-09-17)
 
 - 分支索引层（branch-aware index）：项目名 `路径__分支`，一分支一库
